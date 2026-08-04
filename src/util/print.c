@@ -9,7 +9,7 @@ void print_program(s_emulator* emu) {
 		return;
 	}
 
-	for (int i = 0; i < PROGRAM_MEM_SIZE; i++) {
+	for (int i = 0; i < MEM_PROGRAMM_SIZE; i++) {
 		printf("%08u", emu->mem->program[i]);
 
 		if ((i + 1) % 16 == 0) {
@@ -42,7 +42,7 @@ void print_mem(s_emulator* emu) {
 		fprintf(stderr, "invalid emulator pointer\n");
 	}
 
-	for (int i = 0; i < DATA_MEM_SIZE; i++) {
+	for (int i = 0; i < MEM_DATA_SIZE; i++) {
 		printf("%02X", emu->mem->data[i]);
 		if ((i + 1) % 16 == 0) {
 			printf("\n");

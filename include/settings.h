@@ -4,7 +4,8 @@
 #define DEBUG 1
 
 #define REGISTER_COUNT 16
-#define DATA_MEM_SIZE 256
-#define PROGRAM_MEM_SIZE 512
+
+#define MEM_DATA_SIZE 256
+#define MEM_PROGRAMM_SIZE 512
 
 #endif

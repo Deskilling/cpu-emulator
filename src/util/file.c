@@ -62,7 +62,7 @@ void save_mem(s_emulator* emu) {
 		return;
 	}
 
-	for (int i = 0; i < DATA_MEM_SIZE; i++) {
+	for (int i = 0; i < MEM_DATA_SIZE; i++) {
 		fprintf(file, "%02X", emu->mem->data[i]);
 
 		if ((i + 1) % 16 == 0)

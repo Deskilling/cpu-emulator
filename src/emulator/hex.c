@@ -1,6 +1,7 @@
 #include "emulator.h"
 #include "settings.h"
 #include "file.h"
+#include "util.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -18,9 +19,7 @@ void load_hex(const char* filename, s_emulator* emu) {
 	f.ptr = fopen(filename, "r");
 	if (!f.ptr) {
 		fprintf(stderr, "Failed to open file\n");
-		if (f.buffer) {
-			free(f.buffer);
-		}
+		SAFE_FREE(f.buffer);
 
 		return;
 	}
@@ -39,14 +38,12 @@ void load_hex(const char* filename, s_emulator* emu) {
 	printf("program size: %u\n", f.valid_size);
 	printf("full size: %u\n", f.size);
 
-	unsigned int maxChars = PROGRAM_MEM_SIZE * 8;
+	unsigned int maxChars = MEM_PROGRAMM_SIZE * 8;
 	if (f.valid_size > maxChars) {
 		fprintf(stderr, "Hex file is too large (max %u hex chars)\n", maxChars);
 		fclose(f.ptr);
 
-		if (f.buffer) {
-			free(f.buffer);
-		}
+		SAFE_FREE(f.buffer);
 
 		return;
 	}
@@ -75,10 +72,7 @@ void load_hex(const char* filename, s_emulator* emu) {
 		}
 	}
 
-	if (f.buffer) {
-		free(f.buffer);
-	}
-	f.buffer = NULL;
+	SAFE_FREE(f.buffer);
 
 	if (hexStrIdx != 0) {
 		fprintf(stderr, "Incomplete instruction at end of file\n");

@@ -1,6 +1,7 @@
 #include "assembler.h"
 #include "emulator.h"
 #include "file.h"
+#include "util.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,9 +18,7 @@ void load_asm(const char* filename, s_emulator* emu) {
 	f.ptr = fopen(filename, "r");
 	if (!f.ptr) {
 		fprintf(stderr, "Failed to open file\n");
-		if (f.buffer) {
-			free(f.buffer);
-		}
+		SAFE_FREE(f.buffer);
 
 		return;
 	}
@@ -29,10 +28,7 @@ void load_asm(const char* filename, s_emulator* emu) {
 	free_tokens(tokens);
 
 	fclose(f.ptr);
-	if (f.buffer) {
-		free(f.buffer);
-	}
-	f.buffer = NULL;
+	SAFE_FREE(f.buffer);
 
 	load_hex("test.hex", emu);
 }

@@ -1,4 +1,5 @@
 #include "assembler.h"
+#include "util.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -132,10 +133,7 @@ void free_tokens(s_token* head) {
 	s_token* current = head;
 	while (current != NULL) {
 		s_token* next = current->next;
-		if (current->value) {
-			free(current->value);
-		}
-		current->value = NULL;
+		SAFE_FREE(current->value);
 
 		free(current);
 		current = next;

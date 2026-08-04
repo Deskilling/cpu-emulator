@@ -11,20 +11,20 @@ int init_mem(s_mem* mem) {
 		return 0;
 	}
 
-	mem->data = malloc(DATA_MEM_SIZE * sizeof(*mem->data));
+	mem->data = malloc(MEM_DATA_SIZE * sizeof(*mem->data));
 	if (!mem->data) {
 		fprintf(stderr, "failed allocating mem->data\n");
 		return 0;
 	}
 
-	mem->program = malloc(PROGRAM_MEM_SIZE * sizeof(*mem->program));
+	mem->program = malloc(MEM_DATA_SIZE * sizeof(*mem->program));
 	if (!mem->program) {
 		fprintf(stderr, "failed allocating mem->program\n");
 		return 0;
 	}
 
-	memset(mem->data, 0, DATA_MEM_SIZE * sizeof(*mem->data));
-	memset(mem->program, 0, PROGRAM_MEM_SIZE * sizeof(*mem->program));
+	memset(mem->data, 0, MEM_DATA_SIZE * sizeof(*mem->data));
+	memset(mem->program, 0, MEM_DATA_SIZE * sizeof(*mem->program));
 
 	return 1;
 }
