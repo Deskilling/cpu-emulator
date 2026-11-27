@@ -2,6 +2,7 @@
 #include "util.h"
 
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -106,33 +107,63 @@ void assemble(s_token* tokens, s_emulator* emu) {
 	    {.name = "LESS", .opcode = "0E", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
 	    {.name = "NOP", .opcode = "0F", .builder = NULL, .dest_type = 0, .src_type = 0}};
 
+	s_label label_buf[MAX_LABELS];
+	s_all_lables labels = {.labels = label_buf, .cnt = 0};
+
+	if (analyze(tokens, &labels, emu->instrCnt) != 0) {
+		return;
+	}
+
 	for (s_token* t = tokens; t != NULL; t = t->next) {
-		// TODO gerade nur instruktions halt, aber rest gommt später
-		if (t->type != TOKEN_INSTRUCTION) {
-			continue;
-		}
+		switch (t->type) {
+		case (TOKEN_INSTRUCTION): {
+			s_token* dest = t->next;
+			s_token* src = dest ? dest->next : NULL;
 
-		s_token* dest = t->next;
-		s_token* src = dest ? dest->next : NULL;
-
-		if (!dest || !src) {
-			fprintf(stderr, "Incomplete: %s\n", t->value);
-			continue;
-		}
-
-		int matched = 0;
-		for (int i = 0; patterns[i].name; i++) {
-			if (strcmp(t->value, patterns[i].name) == 0 && dest->type == patterns[i].dest_type && src->type == patterns[i].src_type) {
-				char hexStr[9] = {0};
-				patterns[i].builder(hexStr, dest, src, patterns[i].opcode);
-				emu->mem->program[emu->instrCnt++] = (uint32_t)strtoul(hexStr, NULL, 16) >> 8;
-				matched = 1;
-				break;
+			if (!dest || !src) {
+				fprintf(stderr, "Incomplete: %s\n", t->value);
+				return;
 			}
+
+			if (src->type == TOKEN_LABEL) {
+				int found = 0;
+				for (uint16_t i = 0; i < labels.cnt; i++) {
+					if (strcmp(labels.labels[i].value, src->value) == 0) {
+						found = 1;
+						int offset = (int)labels.labels[i].j - (int)(emu->instrCnt + 1);
+						sprintf(src->value, "%d", offset);
+						src->type = TOKEN_LITERAL;
+						break;
+					}
+				}
+
+				if (!found) {
+					fprintf(stderr, "label not found %s\n", src->value);
+					return;
+				}
+			}
+
+			int matched = 0;
+			for (int i = 0; patterns[i].name; i++) {
+				if (strcmp(t->value, patterns[i].name) == 0 && dest->type == patterns[i].dest_type && src->type == patterns[i].src_type) {
+					char hexStr[9] = {0};
+					patterns[i].builder(hexStr, dest, src, patterns[i].opcode);
+					emu->mem->program[emu->instrCnt++] = (uint32_t)strtoul(hexStr, NULL, 16) >> 8;
+					matched = 1;
+					break;
+				}
+			}
+
+			if (!matched) {
+				fprintf(stderr, "Invalid instruction: %s %s %s\n", t->value, dest->value, src->value);
+				return;
+			}
+
+			break;
 		}
 
-		if (!matched) {
-			fprintf(stderr, "Invalid instruction: %s %s %s\n", t->value, dest->value, src->value);
+		default:
+			continue;
 		}
 	}
 }

@@ -4,6 +4,8 @@ MOV R2, #0
 MOV R3, #0
 MOV R5, #1
 MOV R6, #0
+
+.loop:
 MOV R3, R1
 ADD R3, R2
 MOV R1, R2
@@ -11,5 +13,6 @@ MOV R2, R3
 SUB R0, R5
 MOV R7, R0
 CMP R7, R6
-JZ R7, -8
+JZ R7, .loop
+
 MOV M0, R2

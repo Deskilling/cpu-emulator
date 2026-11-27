@@ -13,7 +13,7 @@ static const char* instructions[] = {"MOV", "ADD", "SUB", "MUL", "DIV", "AND", "
 
 e_TokenType convert_token(char* buffer) {
 	size_t len = strlen(buffer);
-	if (len > 0 && buffer[len - 1] == ':') {
+	if (len > 0 && buffer[0] == '.') {
 		return TOKEN_LABEL;
 	}
 

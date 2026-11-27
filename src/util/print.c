@@ -9,7 +9,7 @@ void print_program(s_emulator* emu) {
 		return;
 	}
 
-	for (int i = 0; i < MEM_PROGRAMM_SIZE; i++) {
+	for (int i = 0; i < emu->instrCnt; i++) {
 		printf("%08x", emu->mem->program[i]);
 
 		if ((i + 1) % 16 == 0) {
