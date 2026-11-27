@@ -1,26 +1,11 @@
-# Mac Finder
-.DS_STORE
+.DS_Store
 
-# Build output
-bin/
-obj/
+.cache/
+compile_commands.json
 build/
 
-# Tool dirs
-.xmake/
-.cache/
-
-# Dependency files
-*.d
-
-# Compiled files
-*.o
-*.a
-*.so
-*.exe
-
-compile_commands.json
-
-# direnv
-.direnv/
 .envrc
+.direnv/
+
+.mem_dump.mem
+.reg_dump.reg

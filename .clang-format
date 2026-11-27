@@ -1,3 +1,4 @@
+---
 BasedOnStyle: LLVM
 IndentWidth: 4
 TabWidth: 4
@@ -11,7 +12,7 @@ AllowShortLoopsOnASingleLine: true
 ColumnLimit: 140
 
 PointerAlignment: Left
-AlignAfterOpenBracket: AlwaysBreak
+AlignAfterOpenBracket: Align
 SpaceBeforeParens: ControlStatements
 
 SortIncludes: false
