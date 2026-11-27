@@ -24,11 +24,9 @@ void load_asm(const char* filename, s_emulator* emu) {
 	}
 
 	s_token* tokens = lexer(f.ptr);
-	assemble(tokens, "test.hex");
+	assemble(tokens, emu);
 	free_tokens(tokens);
 
 	fclose(f.ptr);
 	SAFE_FREE(f.buffer);
-
-	load_hex("test.hex", emu);
 }

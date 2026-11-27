@@ -19,7 +19,7 @@ int init_mem(s_mem* mem) {
 		return 0;
 	}
 
-	mem->program = calloc(MEM_DATA_SIZE, sizeof(*mem->program));
+	mem->program = calloc(MEM_PROGRAMM_SIZE, sizeof(*mem->program));
 	if (!CPTR(mem->program)) {
 		SAFE_FREE(mem->data);
 		return 0;

@@ -1,4 +1,5 @@
 #include "assembler.h"
+#include "util.h"
 
 #include <stdint.h>
 #include <stdlib.h>
@@ -82,11 +83,9 @@ void build_ri(char* hexStr, s_token* dest, s_token* src, char* opcode) {
 	hexStr[8] = '\0';
 }
 
-void assemble(s_token* tokens, const char* output_file) {
-	FILE* out = fopen(output_file, "w");
-	if (!out) {
-		fprintf(stderr, "Failed to open output\n");
-		exit(-1);
+void assemble(s_token* tokens, s_emulator* emu) {
+	if (!CPTR(emu)) {
+		return;
 	}
 
 	static const s_InstructionPattern patterns[] = {
@@ -126,7 +125,7 @@ void assemble(s_token* tokens, const char* output_file) {
 			if (strcmp(t->value, patterns[i].name) == 0 && dest->type == patterns[i].dest_type && src->type == patterns[i].src_type) {
 				char hexStr[9] = {0};
 				patterns[i].builder(hexStr, dest, src, patterns[i].opcode);
-				fprintf(out, "%s\n", hexStr);
+				emu->mem->program[emu->instrCnt++] = (uint32_t)strtoul(hexStr, NULL, 16) >> 8;
 				matched = 1;
 				break;
 			}
@@ -136,6 +135,4 @@ void assemble(s_token* tokens, const char* output_file) {
 			fprintf(stderr, "Invalid instruction: %s %s %s\n", t->value, dest->value, src->value);
 		}
 	}
-
-	fclose(out);
 }

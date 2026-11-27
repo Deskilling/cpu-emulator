@@ -120,7 +120,7 @@ void exec_emulator(s_emulator* emu, uint32_t instr) {
 void run_emulator(s_emulator* emu) {
 	while (emu->cpu->pc < emu->instrCnt) {
 #ifdef DEBUG
-		printf("pc=%u instr=%u\n", emu->cpu->pc, emu->mem->program[emu->cpu->pc]);
+		printf("pc=%u instr=%x\n", emu->cpu->pc, emu->mem->program[emu->cpu->pc]);
 #endif
 		exec_emulator(emu, emu->mem->program[emu->cpu->pc]);
 	}

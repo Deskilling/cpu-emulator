@@ -1,6 +1,8 @@
 #ifndef PARSERS_H
 #define PARSERS_H
 
+#include "emulator.h"
+
 #include <stdio.h>
 
 typedef enum {
@@ -34,6 +36,6 @@ const char* token_type_to_string(e_TokenType type);
 s_token* lexer(FILE* file);
 void free_tokens(s_token* head);
 
-void assemble(s_token* tokens, const char* fileName);
+void assemble(s_token* tokens, s_emulator* emu);
 
 #endif
