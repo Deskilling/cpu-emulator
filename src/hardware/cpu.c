@@ -1,39 +1,31 @@
 #include "cpu.h"
 #include "settings.h"
+#include "util.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 int init_cpu(s_cpu* cpu) {
-	if (!cpu) {
-		fprintf(stderr, "invalid cpu pointer in init\n");
+	if (!CPTR(cpu)) {
 		return 0;
 	}
 
 	cpu->pc = 0;
 
-	cpu->reg = malloc(REGISTER_COUNT * sizeof(*cpu->reg));
-	if (!cpu->reg) {
-		fprintf(stderr, "failed allocating cpu->reg\n");
+	cpu->reg = calloc(0, REGISTER_COUNT * sizeof(*cpu->reg));
+	if (!CPTR(cpu->reg)) {
 		return 0;
 	}
-
-	memset(cpu->reg, 0, REGISTER_COUNT * sizeof(*cpu->reg));
 
 	return 1;
 }
 
 void free_cpu(s_cpu* cpu) {
-	if (!cpu) {
-		fprintf(stderr, "invalid cpu pointer in free\n");
+	if (!CPTR(cpu)) {
 		return;
 	}
 
 	cpu->pc = 0;
-
-	if (cpu->reg) {
-		free(cpu->reg);
-		cpu->reg = NULL;
-	}
+	SAFE_FREE(cpu->reg);
 }

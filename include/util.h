@@ -5,7 +5,11 @@
 #include <stdlib.h>
 
 #define CPTR(ptr) (check_pointer(ptr, __FILE__, __LINE__, 1))
-#define SAFE_FREE(ptr) save_free((void**)&(ptr), __FILE__, __LINE__)
+#define SAFE_FREE(ptr)                                                                                                                     \
+	do {                                                                                                                                   \
+		free(ptr);                                                                                                                         \
+		(ptr) = NULL;                                                                                                                      \
+	} while (0)
 
 static inline int check_pointer(void* ptr, const char* file, int line, int print) {
 	if (!ptr) {
@@ -15,15 +19,6 @@ static inline int check_pointer(void* ptr, const char* file, int line, int print
 		return 0;
 	}
 	return 1;
-}
-
-static inline void save_free(void** ptr, const char* file, int line) {
-	if (check_pointer(*ptr, file, line, 0)) {
-		free(*ptr);
-		*ptr = NULL;
-	} else {
-		fprintf(stderr, "WARNING: Attempted to free NULL pointer in %s:%d\n", file, line);
-	}
 }
 
 #endif

@@ -9,42 +9,41 @@
 #include <stdlib.h>
 #include <string.h>
 
+// this probbalby should not exit but its easier that way
 void init_emulator(s_emulator* emu) {
-	if (!emu) {
-		fprintf(stderr, "invalid emulator pointer\n");
+	if (!CPTR(emu)) {
 		exit(-1);
 	}
 
-	emu->cpu = malloc(sizeof(s_cpu));
-	if (!init_cpu(emu->cpu)) {
+	emu->cpu = malloc(sizeof(*emu->cpu));
+	if (!emu->cpu || !init_cpu(emu->cpu)) {
 		SAFE_FREE(emu->cpu);
 		exit(-1);
 	}
 
-	emu->mem = malloc(sizeof(s_mem));
-	if (!init_mem(emu->mem)) {
+	emu->mem = malloc(sizeof(*emu->mem));
+	if (!emu->mem || !init_mem(emu->mem)) {
+		free_cpu(emu->cpu);
+		SAFE_FREE(emu->cpu);
 		SAFE_FREE(emu->mem);
 		exit(-1);
 	}
 }
 
 void free_emulator(s_emulator* emu) {
-	if (!emu) {
-		fprintf(stderr, "invalid emulator pointer\n");
-		exit(-1);
+	if (!CPTR(emu)) {
+		return;
 	}
 
 	if (emu->cpu) {
 		free_cpu(emu->cpu);
-		free(emu->cpu);
+		SAFE_FREE(emu->cpu);
 	}
-	emu->cpu = NULL;
 
 	if (emu->mem) {
 		free_mem(emu->mem);
-		free(emu->mem);
+		SAFE_FREE(emu->mem);
 	}
-	emu->mem = NULL;
 }
 
 void exec_emulator(s_emulator* emu, uint32_t instr) {
