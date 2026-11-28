@@ -22,7 +22,16 @@ typedef enum {
 	JZ = 12,
 	CMP = 13,
 	LESS = 14,
-	NOP = 15
+	NOP = 15,
+
+	ADDI = 16,
+	SUBI = 17,
+	MULI = 18,
+	DIVI = 19,
+	ANDI = 20,
+	ORI = 21,
+	CMPI = 22,
+	LESSI = 23
 } e_opcode;
 
 typedef struct {

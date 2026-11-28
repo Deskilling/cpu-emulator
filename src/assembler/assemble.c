@@ -96,16 +96,35 @@ void assemble(s_token* tokens, s_emulator* emu) {
 	    {.name = "MOV", .opcode = "03", .builder = build_mr, .dest_type = TOKEN_MEMORY_REGISTER, .src_type = TOKEN_REGISTER},
 	    {.name = "MOV", .opcode = "04", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
 	    {.name = "MOV", .opcode = "05", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+
 	    {.name = "ADD", .opcode = "06", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "ADD", .opcode = "10", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "SUB", .opcode = "07", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "SUB", .opcode = "11", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "MUL", .opcode = "08", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "MUL", .opcode = "12", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "DIV", .opcode = "09", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "DIV", .opcode = "13", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "AND", .opcode = "0A", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "AND", .opcode = "14", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "OR", .opcode = "0B", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "OR", .opcode = "15", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "JZ", .opcode = "0C", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "CMP", .opcode = "0D", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
+	    {.name = "CMP", .opcode = "16", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
 	    {.name = "LESS", .opcode = "0E", .builder = build_rr, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_REGISTER},
-	    {.name = "NOP", .opcode = "0F", .builder = NULL, .dest_type = 0, .src_type = 0}};
+	    {.name = "LESS", .opcode = "17", .builder = build_ri, .dest_type = TOKEN_REGISTER, .src_type = TOKEN_LITERAL},
+
+	    {.name = "NOP", .opcode = "0F", .builder = NULL, .dest_type = 0, .src_type = 0},
+	};
 
 	s_label label_buf[MAX_LABELS];
 	s_all_lables labels = {.labels = label_buf, .cnt = 0};

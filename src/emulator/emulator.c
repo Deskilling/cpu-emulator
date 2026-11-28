@@ -35,15 +35,11 @@ void free_emulator(s_emulator* emu) {
 		return;
 	}
 
-	if (emu->cpu) {
-		free_cpu(emu->cpu);
-		SAFE_FREE(emu->cpu);
-	}
+	free_cpu(emu->cpu);
+	SAFE_FREE(emu->cpu);
 
-	if (emu->mem) {
-		free_mem(emu->mem);
-		SAFE_FREE(emu->mem);
-	}
+	free_mem(emu->mem);
+	SAFE_FREE(emu->mem);
 }
 
 void exec_emulator(s_emulator* emu, uint32_t instr) {
@@ -108,6 +104,32 @@ void exec_emulator(s_emulator* emu, uint32_t instr) {
 		emu->cpu->reg[rn] = (emu->cpu->reg[rn] < emu->cpu->reg[rm_addr % REGISTER_COUNT]);
 		break;
 	case NOP:
+		break;
+	case ADDI:
+		emu->cpu->reg[rn] += rm_addr;
+		break;
+	case SUBI:
+		emu->cpu->reg[rn] -= rm_addr;
+		break;
+	case MULI:
+		emu->cpu->reg[rn] *= rm_addr;
+		break;
+	case DIVI:
+		if (rm_addr != 0) {
+			emu->cpu->reg[rn] /= rm_addr;
+		}
+		break;
+	case ANDI:
+		emu->cpu->reg[rn] &= rm_addr;
+		break;
+	case ORI:
+		emu->cpu->reg[rn] |= rm_addr;
+		break;
+	case CMPI:
+		emu->cpu->reg[rn] = (emu->cpu->reg[rn] == rm_addr);
+		break;
+	case LESSI:
+		emu->cpu->reg[rn] = (emu->cpu->reg[rn] < rm_addr);
 		break;
 	default:
 		fprintf(stderr, "opcode %u not found\n", opcode);
